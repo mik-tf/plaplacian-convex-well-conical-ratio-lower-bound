@@ -1,0 +1,19 @@
+Dual-compiler C99 parity record for code/cert_plaplacian_cone.c
+Source SHA256: verified via code/replay.sh and results/SHA256SUMS
+Stdout SHA256 across all binaries and compilers: 32dd0cf621b877046ad5c3c3e1da9a7f93fa42d395ec2afcc233a28abc9a6171
+
+Compiler 1: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 (see results/cert_gcc13.txt)
+- cert_O0: insns=10520 FMA=0 hwsqrt=0 x87=0 libm=0 bad_math_sym=0
+- cert_O2: insns=8692 FMA=0 hwsqrt=0 x87=0 libm=0 bad_math_sym=0
+- 3-way parity (-O0 == -O2 == ASan+UBSan): PASS
+- Sabotage suite: ALL 6/6 PASS
+- Replay verdict: REPLAY OK
+
+Compiler 2: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 (see results/cert_gcc15.txt)
+- cert_O0: insns=10335 FMA=0 hwsqrt=0 x87=0 libm=0 bad_math_sym=0
+- cert_O2: insns=8327 FMA=0 hwsqrt=0 x87=0 libm=0 bad_math_sym=0
+- 3-way parity (-O0 == -O2 == ASan+UBSan): PASS
+- Sabotage suite: ALL 6/6 PASS
+- Replay verdict: REPLAY OK
+
+Cross-compiler SHA256 parity (GCC 13.3.0 == GCC 15.2.0): PASS

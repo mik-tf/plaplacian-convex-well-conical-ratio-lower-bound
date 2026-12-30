@@ -1,0 +1,23 @@
+Adversarial Boundary-Hypothesis Scan (MT-425)
+Paper: Sharp Conical Lower Bounds and Large-p Asymptotics for the Fundamental Eigenvalue Ratio of One-Dimensional p-Laplacian Confining Convex Wells
+Date: 2026-12-29
+Status: PASS
+
+1. Hypotheses on Confining Convex Potentials V (Theorems 1 and 2):
+   - Exponent range p in (1, inf) and finiteness everywhere on R with V(0) = 0, V >= 0, V non-constant: excludes hard-wall infinite barriers (Dirichlet boxes, where a pure Dirichlet box has ratio exactly 2^p) and flat zero potential V == 0; finiteness + convexity implies local Lipschitz regularity everywhere on R (one-sided derivatives V'_-(x) <= V'_+(x) exist everywhere, V' exists a.e.), and evenness + V(0) = 0 + V >= 0 + V non-constant forces V(x) >= (V(x_0)/x_0)*|x| for |x| >= x_0, so lim_{|x|->inf} V(x) = +inf and x <= x_0 + (x_0/V(x_0))*V(x) on [0, inf).
+   - Piecewise-linear / non-C^1 convex corner case: tested explicitly with V(x) = (|x| - 1)_+ (corner at |x| = 1) in cert_plaplacian_cone.c (p in {3/2, 2, 3, 4}) and mpmath_crosscheck.py; the p-Pohozaev virial and envelope homotopy hold using one-sided derivatives H_t^-(s_t) <= h_t <= H_t^+(s_t) with H_t^-(s_t) > 0 even when U_0 = 0 on [0, 1].
+   - Evenness symmetry hypothesis: essential for Lemma 2.1 (even ground state u_1 with u_1'(0) = 0 and odd first excited state v_1 with v_1(0) = 0 via symmetric genus-2 hyperplane intersection); asymmetric 1D convex potentials (such as V_c(x) = x on x >= 0 and c*(-x) on x < 0 as c -> inf, a limit outside the finite-valued class) approach the Dirichlet half-line ratio |a_2|/|a_1| ~ 1.7484 < 2.2950 at p = 2, and lie outside Theorem 1.
+
+2. Nonlinear Riccati Blowup and Variational Ordering Boundaries:
+   - Superquadratic (p > 2), quadratic (p = 2), and subquadratic (1 < p < 2) regimes: flux w = |u'|^{p-2} u' is C^1 on [0, inf) with w' = (V - lam) |u|^{p-2} u, and the conjugate exponent q = p/(p-1) > 1 ensures s |-> |s|^q is C^1 on R with derivative q |s|^{q-2} s.
+   - Sign structure in tail blowup: on [R_0, inf) where V(x) > b, both fluxes satisfy w_k < 0 (hence g_k < 0) so at any tail region with h = g_1 - g_2 > 0, g_2 < g_1 < 0 gives |g_2|^q - |g_1|^q >= (g_1 - g_2)^q = h^q by convexity of t^q for q > 1, forcing h' > (p - 1) h^q and finite-distance blowup.
+   - Arbitrarily fast convex growth (e.g. V(x) = x^4): works without any WKB or asymptotic limit assumption on v/u.
+
+3. p-Pohozaev Virial, Envelope Homotopy, and Scaling Boundaries:
+   - Regularity of |u'|^p = |w|^q: since q > 1 and w in C^1([0, inf)), |w|^q is C^1 everywhere (including at w = 0) with derivative q u' w', validating the cutoff virial limit along R_n -> inf without requiring u in C^2 when 1 < p < 2 or p > 2.
+   - Uniform convexity of weighted energy norm on X_V: for every 1 < p < inf, X_V embeds isometrically into L^p(0, inf) (+) L^p(0, inf), so weak convergence plus norm convergence forces strong convergence of normalized minimizers u_{t'} -> u_t and v_{t'} -> v_t in X_V as t' -> t, justifying envelope differentiability d/dt log(b_t/a_t) = int_0^inf x F_t dx without real-analyticity in t.
+   - Scaling limit t -> inf: rescaling x = t^{-1/(p+1)} y gives t^{-p/(p+1)} E_{U_t} -> E_{|y|} by V >= 0 comparison from below and C_c^inf trial functions from above; equality V(x) = c|x| (c > 0) scales eigenvalues by c^{p/(p+1)} (Lean scaling_invariance_ratio), and H_t(x) = h_t a.e. integrates (x^p V(x))' = (p+1) c x^p to V(x) = c x (Lean linear_cone_of_integrated_p_ode proves the conditional algebraic cancellation once the integrated identity is supplied).
+
+4. Large-p Asymptotic Law and Finite Certificate Boundaries:
+   - Theorem 2 (p -> inf): upper bound for a_p via descending ramp (1 - x/p^{3/p})_+ (algebraic quotient in Lean large_p_a_ramp_quotient), lower bound via integration by parts with min(x, 1) and Holder inequality 1 - M <= p K^{1/p} M^{(p-1)/p} <= p a_p (algebraic step in Lean large_p_a_lower_ineq, yielding a_p(|x|) >= 1/(p+1) for all p > 1); upper bound for b_p via symmetric tent, lower bound via trace bound v(x)^p <= x^{p-1} b_p (algebraic steps in Lean large_p_b_tent_quotient, large_p_b_lower_ineq). No p -> 1^+ endpoint limit is claimed beyond the fixed-p theorem.
+   - Exact zero-libm C99 intervals and sabotage suite (Theorem 3): C_Airy(p) certified for p in {3/2, 2, 3, 4, 6, 8, 12, 16} with strict monotonicity C_Airy(p_k) < C_Airy(p_{k+1}), strict separation above C_Airy(p) for x^2, x^4, and (|x|-1)_+ at p in {3/2, 2, 3, 4}, and 6/6 negative sabotage targets cleanly rejected against the positive control run (results/cert_sabotage.txt). Lean 4.36.0 formalizes the conditional algebraic/inequality lemmas and exact Nat rational comparisons of the C99 receipt (it does not integrate the ODE inside Lean).

@@ -1,0 +1,5 @@
+name = "PLaplacianConicalRatio"
+defaultTargets = ["PLaplacianConicalRatio"]
+
+[[lean_lib]]
+name = "PLaplacianConicalRatio"

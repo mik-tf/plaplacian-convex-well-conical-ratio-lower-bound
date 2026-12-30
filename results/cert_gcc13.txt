@@ -1,0 +1,7 @@
+=== Compiler Info ===
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+cert_O0: insns=10520 FMA=0 hwsqrt=0 x87=0 libm=0 bad_math_sym=0
+cert_O2: insns=8692 FMA=0 hwsqrt=0 x87=0 libm=0 bad_math_sym=0
+-O0 == -O2 == ASan+UBSan SHA256: 32dd0cf621b877046ad5c3c3e1da9a7f93fa42d395ec2afcc233a28abc9a6171 == 32dd0cf621b877046ad5c3c3e1da9a7f93fa42d395ec2afcc233a28abc9a6171 == 32dd0cf621b877046ad5c3c3e1da9a7f93fa42d395ec2afcc233a28abc9a6171
+Sabotage: ALL 6/6 PASS
+REPLAY OK

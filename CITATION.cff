@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Sharp Conical Lower Bounds and Large-p Asymptotics for the Fundamental Eigenvalue Ratio of One-Dimensional p-Laplacian Confining Convex Wells"
+type: article
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: Independent researcher
+date-released: 2026-12-29
+version: "1.0"
+repository-code: "https://github.com/mik-tf/plaplacian-convex-well-conical-ratio-lower-bound"
+license: CC-BY-4.0
+keywords:
+  - p-Laplacian
+  - convex potential
+  - eigenvalue ratio
+  - Riccati equation
+  - Pohozaev virial identity
+  - large-p asymptotics
+  - Lean 4

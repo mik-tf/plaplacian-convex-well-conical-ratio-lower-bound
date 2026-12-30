@@ -1,0 +1,48 @@
+=== Independent Numerical Cross-Check (mpmath + DOP853 + SymPy) ===
+Authoritative certificate: results/cert_plaplacian_cone.txt (C99 directed-rounding).
+
+50-digit Airy zeros (p=2):
+  |a_1'| = 1.0187929716474710890173247833997438
+  |a_1|  = 2.3381074104597670384891972524467354
+  C_Airy(2) = |a_1|/|a_1'| = 2.2949779548232033913483536923689913
+  Airy p=2 exact a, b, and C_Airy(2) lie inside C99 hex boxes (50-digit check): PASS
+
+B1 regression check (p=3/2): a=1.257651072981066 in (1.257651072981, 1.257651072982), C99 box encloses both endpoints: PASS
+
+--- Cross-Check 1: Conical Eigenvalues (a, b, C) and Stability (s0=35 vs 45, rtol=1e-13 vs 1e-11) ---
+  p= 3/2: a=1.257651072981, b=2.345539127965, C=1.865015804746 | max_dR=1.45e-11, max_dtol=3.40e-12 | in_C99_hex=(a:True,b:True,C:True)
+  p= 2/1: a=1.018792971647, b=2.338107410460, C=2.294977954823 | max_dR=0.00e+00, max_dtol=2.69e-12 | in_C99_hex=(a:True,b:True,C:True)
+  p= 3/1: a=0.688705721294, b=2.196114824629, C=3.188756469892 | max_dR=2.66e-15, max_dtol=2.09e-12 | in_C99_hex=(a:True,b:True,C:True)
+  p= 4/1: a=0.498530657300, b=2.051577482501, C=4.115248385350 | max_dR=8.88e-15, max_dtol=3.86e-12 | in_C99_hex=(a:True,b:True,C:True)
+  p= 6/1: a=0.305060244804, b=1.836874586564, C=6.021350267211 | max_dR=5.34e-13, max_dtol=4.17e-12 | in_C99_hex=(a:True,b:True,C:True)
+  p= 8/1: a=0.212851543940, b=1.695176270227, C=7.964124848947 | max_dR=1.97e-13, max_dtol=1.39e-11 | in_C99_hex=(a:True,b:True,C:True)
+  p=12/1: a=0.128047531707, b=1.523509782915, C=11.898001957610 | max_dR=7.18e-13, max_dtol=1.69e-11 | in_C99_hex=(a:True,b:True,C:True)
+  p=16/1: a=0.089744446170, b=1.423432538497, C=15.860954067333 | max_dR=1.11e-11, max_dtol=3.48e-11 | in_C99_hex=(a:True,b:True,C:True)
+
+--- Cross-Check 2: Non-Conical Convex Well Benchmarks (with R and rtol stability) ---
+  x^2 (harmonic)     p=3/2: a=1.251168663040, b=2.816601234482, ratio=2.251176294361 | dR=1.62e-11, dtol=1.32e-11 | in_C99_hex=True
+  x^2 (harmonic)     p=2/1: a=1.000000000000, b=3.000000000000, ratio=3.000000000000 | dR=7.73e-14, dtol=3.16e-12 | in_C99_hex=True
+  x^2 (harmonic)     p=3/1: a=0.603506109349, b=2.994124808728, ratio=4.961217065324 | dR=9.15e-14, dtol=1.76e-12 | in_C99_hex=True
+  x^2 (harmonic)     p=4/1: a=0.375075626584, b=2.853674413082, ratio=7.608264069492 | dR=9.02e-13, dtol=4.00e-12 | in_C99_hex=True
+  x^4 (quartic)      p=3/2: a=1.276513821560, b=3.269890882994, ratio=2.561578909501 | dR=4.33e-13, dtol=4.05e-11 | in_C99_hex=True
+  x^4 (quartic)      p=2/1: a=1.060362090484, b=3.799673029801, ratio=3.583373136309 | dR=1.40e-13, dtol=9.12e-12 | in_C99_hex=True
+  x^4 (quartic)      p=3/1: a=0.619068132387, b=4.196606332793, ratio=6.778908674577 | dR=1.71e-13, dtol=7.90e-12 | in_C99_hex=True
+  x^4 (quartic)      p=4/1: a=0.341991869358, b=4.203330561222, ratio=12.290732435006 | dR=3.66e-13, dtol=1.28e-11 | in_C99_hex=True
+  (|x|-1)_+ (flat)   p=3/2: a=0.603377302998, b=1.456780429535, ratio=2.414377243387 | dR=1.23e-12, dtol=1.40e-11 | in_C99_hex=True
+  (|x|-1)_+ (flat)   p=2/1: a=0.415908825897, b=1.397697009282, ratio=3.360585114462 | dR=2.93e-14, dtol=3.27e-13 | in_C99_hex=True
+  (|x|-1)_+ (flat)   p=3/1: a=0.188522668608, b=1.218258807837, ratio=6.462134324931 | dR=2.10e-13, dtol=8.11e-12 | in_C99_hex=True
+  (|x|-1)_+ (flat)   p=4/1: a=0.086330096753, b=1.062039831253, ratio=12.302080863962 | dR=1.21e-12, dtol=4.92e-11 | in_C99_hex=True
+
+--- Cross-Check 3: Large-p Asymptotic Law (Theorem 2) ---
+  p=  1.1: p*a=1.57327440  b=2.17303683  C/p=1.38121921
+  p=  2.0: p*a=2.03758594  b=2.33810741  C/p=1.14748898
+  p=  4.0: p*a=1.99412263  b=2.05157748  C/p=1.02881210
+  p=  8.0: p*a=1.70281235  b=1.69517627  C/p=0.99551561
+  p= 16.0: p*a=1.43591114  b=1.42343254  C/p=0.99130963
+  p= 32.0: p*a=1.25604873  b=1.24817762  C/p=0.99373344
+  p= 64.0: p*a=1.14677912  b=1.14258079  C/p=0.99633903
+  p=128.0: p*a=1.08299245  b=1.08086003  C/p=0.99803100
+  p=256.0: p*a=1.04645284  b=1.04538545  C/p=0.99898000
+
+SymPy algebraic identity checks: 4/4 PASS
+ALL CROSS-CHECKS PASSED

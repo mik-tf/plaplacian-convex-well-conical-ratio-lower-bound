@@ -1,0 +1,8 @@
+=== Sabotage Suite (6 Negative Targets vs Common Positive Control) ===
+SAB1 false lower bound b_2 > 2.338108: dir=0 => REJECTED [PASS]
+SAB2 false upper bound a_2 < 1.018792: dir=0 => REJECTED [PASS]
+SAB3 false cone ceiling C(3/2) <= 1.865010: C_lo=1.865015804692 => REJECTED [PASS]
+SAB4 false upper bound a_16 < 0.089740: dir=0 => REJECTED [PASS]
+SAB5 false harmonic p=3 ratio <= 4.960: R_lo=4.961217058235 => REJECTED [PASS]
+SAB6 truncated tail R=1.0 for p=2 b_2: dir=0 => REJECTED [PASS]
+ALL 6/6 SABOTAGE TARGETS CLEANLY REJECTED [PASS]
