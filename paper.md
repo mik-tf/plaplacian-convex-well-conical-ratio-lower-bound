@@ -2,7 +2,7 @@
 title: "Sharp Conical Lower Bounds and Large-p Asymptotics for the Fundamental Eigenvalue Ratio of One-Dimensional p-Laplacian Confining Convex Wells"
 author: "Michaël Perreault"
 description: "Universal sharp lower bound lambda_2^(p)(V)/lambda_1^(p)(V) >= C_Airy(p) := lambda_2^(p)(|x|)/lambda_1^(p)(|x|) for all p in (1, infinity) and all even confining convex potentials V >= 0 with V(0) = 0 on R, with equality iff V(x) = c|x|, together with the exact large-p asymptotic law lim_{p->infinity} C_Airy(p)/p = 1."
-date: "2026-12-29"
+date: "2026-12-30"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -34,7 +34,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **MSC 2020.** 35P30 (primary); 35J92, 34L15, 35P15 (secondary).
 
-*Version 1.0, 2026-12-29. Preprint. CC BY 4.0.*
+*Version 1.0.1, 2026-12-30. DOI: [10.5281/zenodo.25774928](https://doi.org/10.5281/zenodo.25774928). Preprint. CC BY 4.0.*
 
 # Introduction {#sec.intro}
 
@@ -398,7 +398,7 @@ In particular, the evenness hypothesis in Theorem \ref{thm.1d} cannot simply be 
 
 # Code and data {#sec.code}
 
-The code and data are archived at https://github.com/mik-tf/plaplacian-convex-well-conical-ratio-lower-bound; the archived DOI is added in version 1.0.1. All source files, verification receipts, and Lean 4 formalizations are included in the repository:
+The code and data are archived at https://github.com/mik-tf/plaplacian-convex-well-conical-ratio-lower-bound (DOI: 10.5281/zenodo.25774928). All source files, verification receipts, and Lean 4 formalizations are included in the repository:
 
 - Authoritative C99 interval certifier and dual-compiler replay harness: `code/cert_plaplacian_cone.c`, `code/replay.sh`, `code/c99_parity_record.txt`, and verification receipts `results/cert_plaplacian_cone.txt`, `results/cert_sabotage.txt`, `results/cert_gcc15.txt`, and `results/cert_gcc13.txt`.
 - Independent numerical cross-check script and vector figure generator: `code/mpmath_crosscheck.py`, `results/mpmath_crosscheck.txt`, and `figures/make_figures.py`.

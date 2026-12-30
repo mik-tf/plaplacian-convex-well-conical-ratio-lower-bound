@@ -1,8 +1,10 @@
 # Sharp Conical Lower Bounds and Large-p Asymptotics for the Fundamental Eigenvalue Ratio of One-Dimensional p-Laplacian Confining Convex Wells
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25774928.svg)](https://doi.org/10.5281/zenodo.25774928)
+
 Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
-*Version 1.0, 2026-12-29. Preprint. CC BY 4.0.*
+*Version 1.0.1, 2026-12-30. DOI: [10.5281/zenodo.25774928](https://doi.org/10.5281/zenodo.25774928). Preprint. CC BY 4.0.*
 
 Universal sharp lower bound on the fundamental eigenvalue ratio $\lambda_2^{(p)}(V)/\lambda_1^{(p)}(V)$ for all $p \in (1, \infty)$ and all even, non-constant, confining convex potentials $V : \mathbb{R} \to [0, \infty)$ with $V(0) = 0$, together with equality rigidity $V(x) = c|x|$ ($c > 0$) and the exact large-$p$ asymptotic law $\lim_{p\to\infty} C_{\mathrm{Airy}}(p)/p = 1$.
 

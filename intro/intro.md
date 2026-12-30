@@ -2,7 +2,7 @@
 title: "Conical Wells for Nonlinear Vibrations: Why the Sharp Cone Minimizes the Fundamental Energy Ratio of One-Dimensional p-Laplacian Convex Potentials"
 author: "Michaël Perreault"
 description: "A plain-English introduction to sharp conical lower bounds and large-p asymptotics for the fundamental eigenvalue ratio of one-dimensional nonlinear p-Laplacian confining convex potentials."
-date: "2026-12-29"
+date: "2026-12-30"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -31,7 +31,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **MSC 2020.** 35P30 (primary); 35J92, 34L15, 35P15 (secondary).
 
-*Version 1.0, 2026-12-29. Preprint. CC BY 4.0.*
+*Version 1.0.1, 2026-12-30. DOI: [10.5281/zenodo.25774928](https://doi.org/10.5281/zenodo.25774928). Preprint. CC BY 4.0.*
 
 # Nonlinear bowls and the sharp cone {#sec.bowl}
 
